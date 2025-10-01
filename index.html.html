@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Teacher's Day</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4CAF50, #2e7d32);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    /* Greeting fixed at top */
+    .greeting {
+      position: fixed;
+      top: 20px;
+      width: 100%;
+      text-align: center;
+      font-size: 40px;
+      color: white;
+      text-shadow: 0 0 20px #c8e6c9, 0 0 40px #81c784;
+      z-index: 500;
+    }
+
+    /* Intro */
+    .intro {
+      text-align: center;
+      position: relative;
+      z-index: 9999;
+    }
+    .intro h1 {
+      font-size: 50px;
+      color: #fff;
+      text-shadow: 0 0 20px #c8e6c9, 0 0 40px #81c784;
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #c8e6c9, 0 0 20px #81c784; }
+      to   { text-shadow: 0 0 30px #81c784, 0 0 50px #4CAF50; }
+    }
+    .start-btn {
+      margin-top: 20px;
+      padding: 15px 30px;
+      font-size: 22px;
+      background: #1b5e20;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      transition: transform 0.3s;
+    }
+    .start-btn:hover { transform: scale(1.1); }
+
+    /* Slideshow stays behind everything */
+    .slideshow {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70%;
+      height: 70%;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      z-index: 100;
+    }
+    .slideshow img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      position: absolute;
+      opacity: 0;
+      transition: opacity 1.5s;
+    }
+    .slideshow img.active { opacity: 1; }
+
+    /* Final message overlay */
+    .message {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70%;
+      max-width: 800px;
+      background: rgba(0,0,0,0.7);
+      color: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      font-size: 22px;
+      line-height: 1.6;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+      z-index: 300;
+    }
+
+    /* Floating hearts + flowers */
+    .heart, .flower {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .heart {
+      font-size: 25px;
+      animation: floatUp 6s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(1); opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+    .flower {
+      font-size: 30px;
+      animation: float 10s linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Greeting always at top -->
+  <div class="greeting">🌸 Happy Teacher’s Day! 🎉</div>
+
+  <!-- Intro -->
+  <div class="intro" id="intro">
+    <h1>🌿 Happy Teacher’s Day! 🌿</h1>
+    <button class="start-btn" onclick="startShow()">Start Surprise 🎁</button>
+  </div>
+
+  <!-- Slideshow (stays running even after message) -->
+  <div class="slideshow" id="slideshow">
+    <img src="8b193c4a-9821-427a-9363-2fbc364fa8b7.jfif" alt="pic1">
+    <img src="8c4e9da1-bd71-4019-864b-33c84aa8d940.jfif" alt="pic2">
+    <img src="9a5b1866-dd41-474f-8672-fee2d2fd2c17.jfif" alt="pic3">
+    <img src="73ed43d9-9be3-496d-81cd-f6a7db6c3b9c.jfif" alt="pic4">
+    <img src="900c21d5-d867-4509-a7bf-f8e546977289.jfif" alt="pic5">
+    <img src="b54307b5-7f64-4a5a-959e-9dc12f8b5e2d (1).jfif" alt="pic6">
+    <img src="ed8d8a47-89d5-4957-9ac8-2d1f9b3b7d6e.jfif" alt="pic7">
+    <img src="ca5110af-9d09-4780-897f-f93b0cbe6b2d.jfif" alt="pic8">
+  </div>
+
+  <!-- Final message -->
+  <div class="message" id="finalMessage">
+    Happy Teachers’ Day, Ma’am Aleona! 🎉 <br><br>
+    Thank you for always being patient with us (kahit minsan makulit 😅).<br>
+    You make learning easier and more enjoyable, and we’re lucky to have you as our teacher.<br>
+    We promise to keep the “commitment” in 11-Commitment strong! 💪<br><br>
+    From your students,<br>
+    <b>11-Commitment ❤️</b>
+  </div>
+
+  <!-- Background music -->
+  <audio id="bgMusic" src="bensound-sunny (1).mp3"></audio>
+
+  <script>
+    let current = 0, images, slideshow, finalMessage, music;
+
+    // Floating hearts
+    for (let i = 0; i < 15; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+      document.body.appendChild(heart);
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      heart.style.animationDelay = Math.random() * 5 + "s";
+    }
+
+    // Floating flowers
+    const flowers = ["🌸","🌼","🌹","🌷","🌺"];
+    for (let i = 0; i < 10; i++) {
+      let flower = document.createElement("div");
+      flower.className = "flower";
+      flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+      document.body.appendChild(flower);
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.animationDuration = (6 + Math.random() * 6) + "s";
+      flower.style.animationDelay = Math.random() * 5 + "s";
+    }
+
+    function startShow() {
+      document.getElementById('intro').style.display = 'none'; 
+      slideshow = document.getElementById('slideshow');
+      finalMessage = document.getElementById('finalMessage');
+      music = document.getElementById('bgMusic');
+
+      slideshow.style.display = 'flex';
+      music.play();
+      images = slideshow.getElementsByTagName('img');
+      showImage(current);
+    }
+
+    function showImage(index) {
+      for (let i = 0; i < images.length; i++) {
+        images[i].classList.remove("active");
+      }
+      images[index].classList.add("active");
+
+      current++;
+      if (current < images.length) {
+        setTimeout(() => showImage(current), 3000);
+      } else {
+        setTimeout(() => {
+          finalMessage.style.display = 'block'; // ✅ Show message but keep slideshow
+        }, 3000);
+      }
+    }
+  </script>
+</body>
+</html>
